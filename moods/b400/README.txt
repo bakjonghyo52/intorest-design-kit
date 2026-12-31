@@ -3,6 +3,7 @@
 표지판처럼 중립적인 굵기입니다. 핀, 화살표, 입장권처럼 뜻이 분명한 기호와 씁니다.
 
 [들어 있는 파일]
+  print/      수평선 스크린으로 찍은 입체 글자(type)와 그림(object). 4초 반복 MP4, 2400px 투명 PNG, 색판 SVG
   objects/pin.svg  위치 핀
   objects/turn.svg  방향 전환
   objects/ticket.svg  입장권
@@ -24,8 +25,10 @@
 [추천] 행사 안내, 매장 사인, 지도, 이용 방법 카드
 [짝짓기] 기호 하나와 단어 하나를 같은 높이로 나란히 둡니다.
 [피할 것] 뜻 없이 장식으로만 쓰는 화살표.
-[움직임] 글자판이 아래에서 위로 한 칸씩 넘어갑니다.
+[입체 인쇄] 음절이 한 자씩 뒤집혀 다음 표지로 넘어갑니다.
 
 Figma와 Illustrator에서는 objects와 lettering의 SVG를 끌어다 놓으세요.
 움직이는 SVG는 브라우저에서 재생됩니다. 편집 프로그램에는 MP4를 넣으세요.
 글꼴 MIT License · https://intorest.tech/font.html
+
+print 폴더의 SVG는 shadow, material, ink, highlight 묶음으로 나뉩니다. 한 색만 바꾸려면 해당 묶음의 채우기를 바꾸세요.

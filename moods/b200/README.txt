@@ -3,6 +3,7 @@
 수직으로 선 가는 획은 도면의 선과 같습니다. 치수선, 작도 원, 단면이 어울립니다.
 
 [들어 있는 파일]
+  print/      교차 해칭으로 찍은 입체 글자(type)와 그림(object). 4초 반복 MP4, 2400px 투명 PNG, 색판 SVG
   objects/compass-circle.svg  작도 원
   objects/iso-cube.svg  등각 정육면체
   objects/dimension.svg  치수선
@@ -24,8 +25,10 @@
 [추천] 건축·인테리어, 기술 백서, 발표 표지, 전시 안내
 [짝짓기] 글자의 윗선과 바닥선을 그대로 안내선으로 드러냅니다.
 [피할 것] 그림자, 그라데이션, 굵은 배지.
-[움직임] 안내선이 먼저 그어지고 획의 외곽선이 따라 그려집니다.
+[입체 인쇄] 평면 글자가 도면에서 일어서듯 깊이를 얻습니다.
 
 Figma와 Illustrator에서는 objects와 lettering의 SVG를 끌어다 놓으세요.
 움직이는 SVG는 브라우저에서 재생됩니다. 편집 프로그램에는 MP4를 넣으세요.
 글꼴 MIT License · https://intorest.tech/font.html
+
+print 폴더의 SVG는 shadow, material, ink, highlight 묶음으로 나뉩니다. 한 색만 바꾸려면 해당 묶음의 채우기를 바꾸세요.

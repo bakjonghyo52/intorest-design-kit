@@ -82,7 +82,7 @@ a{color:var(--b)}
   </div>
   <p>전체 ZIP에는 카드뉴스 3장을 포함해 HTML과 SVG가 각각 9개씩 들어 있습니다. Figma에서 문구를 새로 입력하려면 <a href="https://intorest.tech/font.html#download">TTF를 설치</a>하세요.</p>
 </section>
-</main><script>// Design guide: one annotated layout per format, redrawn in the mood chosen above.
+</main><script src="print.js"></script><script>{const e=IRPrint.make(),s={};if(e)window.IRStills=id=>s[id]||=[.1,.38,.72].map(t=>`<image href="${e.draw(id,{w:900,h:900,t,max:900,clear:true}).toDataURL()}" x="-14" y="-14" width="428" height="428"/>`)}</script><script>// Design guide: one annotated layout per format, redrawn in the mood chosen above.
 // Artwork, size labels and the copied brief all come from the same numbers.
 (()=>{
 const area=document.getElementById('design-guide'), art=area.querySelector('.guide-art'), list=area.querySelector('.guide-parts')
@@ -373,7 +373,7 @@ function plan(l){
  return{title,body:l.body.one?[one.replace(/,$/,'')]:[one,two]}
 }
 function draw(l,p,out){
- const [bg,ink,a,b,c]=mood.colors, face=out?(mood.face==='IntoRest'?'IntoRest':'IntoRest Upright'):mood.face
+ const prints=window.IRStills?.(mood.key), [bg,ink,a,b,c]=mood.colors, face=out?(mood.face==='IntoRest'?'IntoRest':'IntoRest Upright'):mood.face
  const read='Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif'
  const text=(x,y,s,v,f,w,extra='')=>`<text x="${x}" y="${y.toFixed(1)}" font-size="${s.toFixed(1)}" font-family="${f}" font-weight="${w}" fill="${ink}"${extra}>${esc(v)}</text>`
  const lines=(q,rows,w)=>rows.map((v,i)=>text(q.x,q.y+i*q.s*q.lead,q.s,v,read,w,q.end?' text-anchor="end"':'')).join('')
@@ -381,7 +381,7 @@ function draw(l,p,out){
  // Stars pick a palette colour that stays visible on the background.
  const spark=mood.key==='b600'?mood.colors[3]:a
  let g=`<rect width="${l.w}" height="${l.h}" fill="${bg}"/>`
- g+='<g data-part="art">'+l.art.map(([n,x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s/400})">${mood.objects[n]}</g>`).join('')
+ g+='<g data-part="art">'+l.art.map(([n,x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s/400})">${(prints||mood.objects)[n]}</g>`).join('')
  g+=l.marks.map(([n,x,y,r])=>`<path transform="translate(${x} ${y}) rotate(${n*7-10}) scale(${r})" d="${star[0]}" fill="${spark}"/>`).join('')+'</g>'
  if(l.rule)g+=`<path d="M${l.rule[0]} ${l.rule[1]}H${l.rule[2]}" stroke="${ink}" stroke-width=".7"/>`
  if(l.rows){
@@ -484,7 +484,7 @@ const brief=area.querySelector('[data-guide-brief]')
 brief.onclick=async()=>{
  const {l,p,info}=current
  const text=[`인토레스트 ${mood.label} 무드를 적용해 ${l.name} 형식으로 만들어 줘. 크기는 ${l.mm?'297×420mm':l.w+'×'+l.h+'px'}이고 배경 ${mood.colors[0]}, 글자 ${mood.colors[1]}, 강조 ${mood.colors[2]}를 써 줘.`,
-  `그림은 https://github.com/bakjonghyo52/intorest-design-kit/tree/v1.1.0/moods/${mood.key}/objects 에서 골라 줘.`,
+  `그림은 https://github.com/bakjonghyo52/intorest-design-kit/tree/v2.0.0/moods/${mood.key} 에서 골라 줘.`,
   ...names.map((n,i)=>`${n}: ${info[i].join(', ')}`),
   `예시 문구는 제목 ‘${p.title.map(t=>t[0]).join(' ')}’, 본문 ‘${p.body.join(' ')}’야. 날짜와 장소는 비워 두고 글자가 잘리지 않는지 확인해 줘.`].join('\n')
  try{await navigator.clipboard.writeText(text);brief.textContent='복사 완료 ✓';setTimeout(()=>{brief.textContent='AI 요청문 복사'},2000)}
