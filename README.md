@@ -55,3 +55,7 @@ IRForm.compose(engine, canvas, 'k600', 'thumb', {copy: ['여름', '세일'], sam
 - Figma에서는 palette.svg를 열고 웹에서는 tokens.css를 불러오세요. README.txt에 무드별 조합법과 네 가지 색상 코드가 있습니다.
 - 글꼴의 저작권과 MIT 이용 조건은 각 무드의 fonts/LICENSE.txt에서 확인하세요.
 [AI 에이전트 스킬](https://github.com/bakjonghyo52/intorest-skill)과 함께 사용하려면 원하는 무드의 파일과 원고를 에이전트에 제공하세요.
+
+## 컨트리뷰터
+
+[@bakjonghyo52](https://github.com/bakjonghyo52) · [@bbang-heeyeon](https://github.com/bbang-heeyeon)
