@@ -1,0 +1,23 @@
+# 인토레스트 디자이너용 키트
+기본체와 바른체의 다섯 굵기에 어울리는 그림과 글자 모션을 한 묶음씩 골라 쓰세요.
+[전체 ZIP 받기](https://github.com/bakjonghyo52/intorest-design-kit/releases/download/v1.0.0/IntoRest-Mood-Kits.zip) · [포스터 디자인 가이드](https://intorest.tech/design-kit.html#design-kit) · [인토레스트 폰트](https://github.com/bakjonghyo52/intorest-font)
+## 무드별 다운로드
+| 견본 | 무드 | 서체 | 추천 작업 | ZIP |
+|---|---|---|---|---|
+| <img width="72" src="moods/k200/objects/orbit.svg" alt="궤도"> | [궤도](moods/k200/README.txt) | 기본체 200 | 전시 포스터, 앨범 커버, 향·주얼리 브랜드 필름 | [받기](https://github.com/bakjonghyo52/intorest-design-kit/releases/download/v1.0.0/IntoRest-Kit-Slanted-200.zip) |
+| <img width="72" src="moods/k300/objects/pinwheel.svg" alt="바람"> | [바람](moods/k300/README.txt) | 기본체 300 | 여행, 봄·여름 캠페인, 항공·레저, 릴스 커버 | [받기](https://github.com/bakjonghyo52/intorest-design-kit/releases/download/v1.0.0/IntoRest-Kit-Slanted-300.zip) |
+| <img width="72" src="moods/k400/objects/wildflower.svg" alt="산책"> | [산책](moods/k400/README.txt) | 기본체 400 | 카페, 동네 행사, 로컬 브랜드, 에세이 카드뉴스 | [받기](https://github.com/bakjonghyo52/intorest-design-kit/releases/download/v1.0.0/IntoRest-Kit-Slanted-400.zip) |
+| <img width="72" src="moods/k500/objects/vinyl.svg" alt="리듬"> | [리듬](moods/k500/README.txt) | 기본체 500 | 공연·페스티벌, 플레이리스트 썸네일, 음악 채널 | [받기](https://github.com/bakjonghyo52/intorest-design-kit/releases/download/v1.0.0/IntoRest-Kit-Slanted-500.zip) |
+| <img width="72" src="moods/k600/objects/burst.svg" alt="불꽃"> | [불꽃](moods/k600/README.txt) | 기본체 600 | 유튜브 썸네일, 세일·오픈 공지, 스포츠, 숏폼 첫 장면 | [받기](https://github.com/bakjonghyo52/intorest-design-kit/releases/download/v1.0.0/IntoRest-Kit-Slanted-600.zip) |
+| <img width="72" src="moods/b200/objects/compass-circle.svg" alt="제도"> | [제도](moods/b200/README.txt) | 바른체 200 | 건축·인테리어, 기술 백서, 발표 표지, 전시 안내 | [받기](https://github.com/bakjonghyo52/intorest-design-kit/releases/download/v1.0.0/IntoRest-Kit-Upright-200.zip) |
+| <img width="72" src="moods/b300/objects/overlap.svg" alt="유리"> | [유리](moods/b300/README.txt) | 바른체 300 | 뷰티, 스킨케어, 앱 소개, 음료 패키지 | [받기](https://github.com/bakjonghyo52/intorest-design-kit/releases/download/v1.0.0/IntoRest-Kit-Upright-300.zip) |
+| <img width="72" src="moods/b400/objects/turn.svg" alt="안내"> | [안내](moods/b400/README.txt) | 바른체 400 | 행사 안내, 매장 사인, 지도, 이용 방법 카드 | [받기](https://github.com/bakjonghyo52/intorest-design-kit/releases/download/v1.0.0/IntoRest-Kit-Upright-400.zip) |
+| <img width="72" src="moods/b500/objects/quarters.svg" alt="블록"> | [블록](moods/b500/README.txt) | 바른체 500 | 교육, 아동, 디자인 행사, 로고와 발표 자료 | [받기](https://github.com/bakjonghyo52/intorest-design-kit/releases/download/v1.0.0/IntoRest-Kit-Upright-500.zip) |
+| <img width="72" src="moods/b600/objects/seal.svg" alt="도장"> | [도장](moods/b600/README.txt) | 바른체 600 | 패키지 스티커, 가격표, 이벤트 배지, 상품 상세 | [받기](https://github.com/bakjonghyo52/intorest-design-kit/releases/download/v1.0.0/IntoRest-Kit-Upright-600.zip) |
+
+## 파일 고르기
+- 포스터에는 objects 폴더의 투명 SVG 6개와 lettering 폴더의 글자 윤곽을 사용하세요. 새 제목은 fonts 폴더의 TTF를 설치해 입력하세요.
+- 웹에는 motion 폴더의 움직이는 SVG를, 영상 편집에는 1080×1080, 30fps, 3초 MP4를 사용하세요. 글자와 그림이 따로 들어 있습니다.
+- Figma에서는 palette.svg를 열고 웹에서는 tokens.css를 불러오세요. README.txt에 무드별 조합법과 네 가지 색상 코드가 있습니다.
+- 글꼴의 저작권과 MIT 이용 조건은 각 무드의 fonts/LICENSE.txt에서 확인하세요.
+[AI 에이전트 스킬](https://github.com/bakjonghyo52/intorest-skill)과 함께 사용하려면 원하는 무드의 파일과 원고를 에이전트에 제공하세요.
