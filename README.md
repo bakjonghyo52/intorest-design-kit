@@ -1,6 +1,14 @@
 # 인토레스트 디자이너용 키트
 기본체와 바른체의 다섯 굵기에 어울리는 그림과 글자 모션을 한 묶음씩 골라 쓰세요.
-[전체 ZIP 받기](https://github.com/bakjonghyo52/intorest-design-kit/releases/download/v1.0.0/IntoRest-Mood-Kits.zip) · [포스터 디자인 가이드](https://intorest.tech/design-kit.html#design-kit) · [인토레스트 폰트](https://github.com/bakjonghyo52/intorest-font)
+[전체 ZIP 받기](https://github.com/bakjonghyo52/intorest-design-kit/releases/download/v1.1.0/IntoRest-Mood-Kits.zip) · [디자인 가이드](https://intorest.tech/design-kit.html#design-kit) · [인토레스트 폰트](https://github.com/bakjonghyo52/intorest-font)
+## 디자인 가이드
+
+전체 ZIP을 풀고 **design-guide.html**을 브라우저에서 여세요. 무드 10종에 포스터 3종(그림·제목·일정 중심), 유튜브 썸네일, 카드뉴스, 릴스 커버, 발표 표지를 조합할 수 있습니다.
+
+1. 무드와 배치를 고르고 제목, 본문, 캡션, 그림과 장식, 여백의 치수를 확인하세요.
+2. 번호를 누르면 해당 요소가 강조됩니다. SVG 받기를 누르면 치수 표시가 없는 편집용 파일이 저장됩니다.
+3. Figma에는 [figma](figma)의 윤곽선 SVG를 불러오세요. 제목을 직접 수정하려면 [examples](examples)의 HTML을 편집하세요. 각각 9개이며 카드뉴스 3장을 포함합니다. 웹폰트가 연결되도록 fonts 폴더 위치는 유지하세요.
+
 ## 무드별 다운로드
 | 견본 | 무드 | 서체 | 추천 작업 | ZIP |
 |---|---|---|---|---|
