@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>인토레스트 폼 스튜디오</title>
+<style>
+@font-face{font-family:IntoRest;font-weight:200;src:url(fonts/woff2/IntoRest-ExtraLight.woff2)}
+@font-face{font-family:IntoRest;font-weight:300;src:url(fonts/woff2/IntoRest-Light.woff2)}
+@font-face{font-family:IntoRest;font-weight:400;src:url(fonts/woff2/IntoRest-Regular.woff2)}
+@font-face{font-family:IntoRest;font-weight:500;src:url(fonts/woff2/IntoRest-Medium.woff2)}
+@font-face{font-family:IntoRest;font-weight:600;src:url(fonts/woff2/IntoRest-SemiBold.woff2)}
+@font-face{font-family:IntoRestUp;font-weight:200;src:url(fonts/woff2/IntoRestUpright-ExtraLight.woff2)}
+@font-face{font-family:IntoRestUp;font-weight:300;src:url(fonts/woff2/IntoRestUpright-Light.woff2)}
+@font-face{font-family:IntoRestUp;font-weight:400;src:url(fonts/woff2/IntoRestUpright-Regular.woff2)}
+@font-face{font-family:IntoRestUp;font-weight:500;src:url(fonts/woff2/IntoRestUpright-Medium.woff2)}
+@font-face{font-family:IntoRestUp;font-weight:600;src:url(fonts/woff2/IntoRestUpright-SemiBold.woff2)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) 360px;font:500 15px/1.5 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#101014;background:#fff}
+main{display:grid;place-items:center;height:100vh;position:sticky;top:0;padding:24px;background:#e9eaee}canvas{max-width:100%;max-height:calc(100vh - 48px);display:block;touch-action:none;cursor:grab}
+aside{padding:26px 24px 40px}h1{font:600 28px/1.1 IntoRest;margin:0 0 20px;color:#1f41e0}h2{font-size:15px;margin:22px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:6px}button,input[type=text],textarea{font:inherit;min-height:44px;border-radius:9px;border:0;padding:0 14px}button{background:#eff0f3;font-weight:600;cursor:pointer;color:inherit}button[aria-pressed=true]{background:#101014;color:#fff}
+.moods{display:grid;grid-template-columns:1fr 1fr}.moods button{text-align:left;background:var(--b);color:var(--i)}.moods button[aria-pressed=true]{outline:3px solid #101014;outline-offset:2px;background:var(--b);color:var(--i)}
+input[type=text],textarea{width:100%;border:2px solid #101014;font-size:17px;display:block;margin-top:6px}textarea{padding:10px 14px;resize:vertical}input[type=range]{width:100%;height:32px;accent-color:#1f41e0}input[type=color]{width:46px;height:44px;padding:0;border:0;background:none}label{display:block}
+.save button{background:#1f41e0;color:#fff;flex:1 1 45%}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #1f41e0;outline-offset:2px}p{margin:10px 0 0}output{display:block;min-height:1.5em;margin-top:8px}[hidden]{display:none!important}
+@media(max-width:800px){body{display:block}main{height:58vh;z-index:1}canvas{max-height:calc(58vh - 32px)}main{padding:16px}}
+</style></head><body>
+<main><canvas role="img" aria-label="미리보기"></canvas></main>
+<aside><h1>폼 스튜디오</h1>
+<div class="row" id="format"><button data-v="poster" aria-pressed="true">포스터</button><button data-v="thumb" aria-pressed="false">썸네일</button><button data-v="card" aria-pressed="false">카드뉴스</button><button data-v="type" aria-pressed="false">입체 글자</button><button data-v="object" aria-pressed="false">입체 그림</button></div>
+<h2>무드</h2><div class="row moods" id="mood"></div>
+<label id="titleBox"><h2>제목</h2><textarea id="title" rows="2" maxlength="24"></textarea></label>
+<div id="small"><h2>작은 글자</h2></div>
+<h2>색</h2><div class="row" id="colors"></div>
+<label><h2>그림 크기</h2><input type="range" id="zoom" min=".5" max="2" step=".01"></label>
+<label><h2>좌우 위치</h2><input type="range" id="x" min="-1.6" max="1.6" step=".01"></label>
+<label><h2>위아래 위치</h2><input type="range" id="y" min="-1.4" max="1.4" step=".01"></label>
+<label><h2>움직임 위치</h2><input type="range" id="t" min="0" max=".999" step=".001"></label>
+<div class="row" style="margin-top:14px"><button id="play">움직여 보기</button><button id="reset">처음 배치로</button></div>
+<h2>저장</h2><div class="row save"><button id="png">PNG</button><button id="svg">편집용 SVG</button><button id="clear">그림만 투명 PNG</button><button id="video">한 바퀴 영상</button></div>
+<output aria-live="polite"></output><p>화면을 끌면 각도가 바뀌고, 두 번 누르면 정면으로 돌아옵니다. 글꼴이 연결되도록 fonts 폴더와 함께 두세요.</p></aside>
+<script src="form.js"></script><script>
+const $=s=>document.querySelector(s),F=IRForm,R=F.make(),cv=$('canvas'),cx=cv.getContext('2d'),out=$('output')
+const st={id:'k600',f:'poster',copy:null,edit:{},colors:[],tilt:[0,0],t:0,play:false,busy:false},made=()=>st.f in F.formats
+if(!R)out.textContent='이 브라우저에서는 WebGL2를 쓸 수 없습니다. 최신 Chrome, Edge, Safari에서 여세요.'
+let dirty=true
+const opt=x=>({copy:st.copy||undefined,edit:st.edit,colors:st.colors,tilt:st.tilt,t:st.t,samples:st.play||drag?1:16,...x})
+const put=(c,x={})=>{const o=opt(x);if(made())return F.compose(R,c,st.id,st.f,o);c.getContext('2d').drawImage(R.draw(st.id,{...o,w:c.width,h:c.height,type:st.f==='type',text:(st.copy||[]).join('\n'),at:st.edit.at,zoom:st.edit.zoom,max:c.width}),0,0);return c}
+const size=()=>{const z=F.formats[st.f];cv.width=1080;cv.height=z?Math.round(1080*z.h/z.w):1080;dirty=true}
+let last=0,drag=null;const tick=n=>{const d=Math.min(.05,(n-last)/1000);last=n;if(R&&!st.busy){if(st.play){st.t=(st.t+d/F.moods[st.id].T)%1;$('#t').value=st.t;dirty=true}if(dirty){dirty=false;put(cv)}}requestAnimationFrame(tick)}
+const group=(sel,fn)=>$(sel).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const o of $(sel).children)o.setAttribute('aria-pressed',o===b);fn(b.dataset.v)})
+const light=h=>[1,3,5].reduce((n,i,k)=>n+parseInt(h.slice(i,i+2),16)*[.3,.59,.11][k],0)>140
+for(const [k,m] of Object.entries(F.moods)){const b=document.createElement('button');b.dataset.v=k;b.textContent=`${m.name} · ${m.finish}`;b.style=`--b:${m.c[0]};--i:${light(m.c[0])?'#101014':'#fff'}`;b.setAttribute('aria-pressed',k===st.id);$('#mood').append(b)}
+// Loads the house layout for this mood and format. A typed title is kept.
+const load=()=>{
+ const q=made()?F.house[st.id][st.f]:{at:[0,0],zoom:1,t:.1},m=F.moods[st.id];st.edit={at:[...q.at],zoom:q.zoom};st.t=q.t;st.tilt=[0,0];st.colors=[...m.c]
+ $('#zoom').value=q.zoom;$('#x').value=q.at[0];$('#y').value=q.at[1];$('#t').value=q.t
+ $('#title').placeholder=made()?q.copy.join('\n'):m.word;$('#titleBox').hidden=st.f==='object';$('#small').hidden=!made();$('#svg').hidden=!made();$('#clear').textContent=st.f==='type'?'글자만 투명 PNG':'그림만 투명 PNG'
+ $('#small').replaceChildren($('#small h2'),...['tag','sub'].flatMap(key=>(q[key]||[]).map((v,i)=>{const n=document.createElement('input');n.type='text';n.value=v;n.maxLength=30;n.setAttribute('aria-label',`작은 글자 ${v}`);n.oninput=()=>{const a=[...(st.edit[key]||q[key])];a[i]=n.value;st.edit[key]=a;dirty=true};return n})))
+ const names=['바탕','그늘','재질 1','재질 2','재질 3','재질 4','글자'];$('#colors').replaceChildren(...names.slice(0,made()?7:6).map((n,i)=>{const c=document.createElement('input');c.type='color';c.value=i<6?m.c[i]:F.house[st.id].ink;c.title=n;c.setAttribute('aria-label',n);c.oninput=()=>{if(i<6)st.colors[i]=c.value;else{st.edit.ink=c.value;if(q.hot)st.edit.hot=null}dirty=true};return c}))
+ F.fonts(st.id,$('#title').value).then(()=>dirty=true);size()}
+group('#format',v=>{st.f=v;load()});group('#mood',v=>{st.id=v;load()})
+$('#title').oninput=e=>{const rows=e.target.value.split('\n').map(v=>v.trim()).filter(Boolean).slice(0,3);F.fonts(st.id,e.target.value).then(()=>{st.copy=rows.length?rows:null;dirty=true})}
+$('#zoom').oninput=e=>{st.edit.zoom=+e.target.value;dirty=true};$('#x').oninput=e=>{st.edit.at=[+e.target.value,st.edit.at[1]];dirty=true};$('#y').oninput=e=>{st.edit.at=[st.edit.at[0],+e.target.value];dirty=true};$('#t').oninput=e=>{st.t=+e.target.value;dirty=true}
+$('#play').onclick=e=>{st.play=!st.play;e.target.textContent=st.play?'멈추기':'움직여 보기';dirty=true};$('#reset').onclick=()=>load()
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,...st.tilt];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag){st.tilt=[drag[2]-(e.clientX-drag[0])/400,Math.max(-.6,Math.min(.6,drag[3]-(e.clientY-drag[1])/400))];dirty=true}};cv.onpointerup=cv.onpointercancel=()=>{drag=null;dirty=true};cv.ondblclick=()=>{st.tilt=[0,0];dirty=true}
+const down=(b,ext)=>{const a=document.createElement('a'),z=F.formats[st.f];a.href=URL.createObjectURL(b);a.download=`IntoRest-${F.moods[st.id].name}-${z?z.name:st.f==='type'?'글자':'그림'}.${ext}`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+const job=async fn=>{if(st.busy||!R)return;st.busy=true;for(const b of document.querySelectorAll('.save button'))b.disabled=true;out.textContent='만드는 중입니다.';await new Promise(r=>setTimeout(r,40));try{out.textContent=await fn()}catch(e){out.textContent='저장하지 못했습니다. 다른 탭을 닫고 다시 시도하세요.';console.error(e)}finally{st.busy=false;dirty=true;for(const b of document.querySelectorAll('.save button'))b.disabled=false}}
+const big=()=>{const z=F.formats[st.f],c=document.createElement('canvas'),k=z?z.out/(st.f==='poster'?z.h:z.w):0;c.width=z?Math.round(z.w*k):2400;c.height=z?Math.round(z.h*k):2400;return c}
+const save=x=>job(async()=>{const c=put(big(),{samples:32,...x}),b=await new Promise(r=>c.toBlob(r));if(!b)throw Error('canvas');down(b,'png');return `${c.width}×${c.height}px PNG로 저장했습니다.`})
+$('#png').onclick=()=>save();$('#clear').onclick=()=>save({clear:true,plain:true})
+$('#svg').onclick=()=>job(async()=>{down(new Blob([await F.svg(R,st.id,st.f,opt({samples:32}))],{type:'image/svg+xml'}),'svg');return 'SVG로 저장했습니다. 제목은 글자로 남아 있습니다.'})
+$('#video').onclick=()=>job(async()=>{const type=['video/mp4;codecs=avc1.640028','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!type)return '이 브라우저는 영상 저장을 지원하지 않습니다.'
+ const T=F.moods[st.id].T,r=new MediaRecorder(cv.captureStream(30),{mimeType:type,videoBitsPerSecond:24e6}),parts=[],from=st.t;r.ondataavailable=e=>parts.push(e.data);const end=new Promise(q=>r.onstop=q);put(cv,{samples:2});r.start();const t0=performance.now()
+ await new Promise(q=>{const f=n=>{const s=Math.max(0,(n-t0)/1000);st.t=(from+s/T)%1;put(cv,{samples:2});out.textContent=`녹화 중 ${Math.min(100,Math.round(s/T*100))}%`;s<T?requestAnimationFrame(f):q()};requestAnimationFrame(f)})
+ r.stop();await end;st.t=from;const ext=type.includes('mp4')?'mp4':'webm';down(new Blob(parts,{type}),ext);return `${T}초 ${ext.toUpperCase()}로 저장했습니다.`})
+load();document.fonts.ready.then(()=>{dirty=true;requestAnimationFrame(tick)})
+</script></body></html>

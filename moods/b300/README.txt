@@ -3,7 +3,8 @@
 곧고 가벼운 획이 반투명한 면 뒤에서도 또렷합니다. 겹침과 굴절이 주제입니다.
 
 [들어 있는 파일]
-  print/      굴절으로 찍은 입체 글자(type)와 그림(object). 6초 반복 MP4, 2400px 투명 PNG, 색판 SVG
+  form/       완성 시안 poster, thumb, card (PNG와 편집용 SVG)
+              입체 소재 type, object (굴절 유리). 2400px 투명 PNG와 8초 반복 MP4
   objects/overlap.svg  겹친 원
   objects/prism.svg  프리즘
   objects/droplet.svg  물방울
@@ -25,11 +26,12 @@
 [추천] 뷰티, 스킨케어, 앱 소개, 음료 패키지
 [짝짓기] 면은 두 겹까지만 겹치고 글자는 겹친 면 위에 둡니다.
 [피할 것] 진한 배경 사진. 투명한 면이 탁해집니다.
-[입체 인쇄] 유리 글자가 뒤쪽 줄무늬를 휘고 물방울이 붙었다 떨어집니다.
+[입체 움직임] 유리 방울이 붙었다 떨어지며 뒤에 있는 글자를 휘게 합니다.
 
 Figma와 Illustrator에서는 objects와 lettering의 SVG를 끌어다 놓으세요.
 움직이는 SVG는 브라우저에서 재생됩니다. 편집 프로그램에는 MP4를 넣으세요.
 글꼴 MIT License · https://intorest.tech/font.html
 
-print 폴더의 SVG는 shadow, material, ink, highlight 묶음으로 나뉩니다. 한 색만 바꾸려면 해당 묶음의 채우기를 바꾸세요.
-유리 굴절은 벡터로 옮길 수 없어 SVG에는 사선 스크린을 적용했습니다. 굴절이 필요하면 PNG나 MP4를 쓰세요.
+
+form 폴더의 SVG는 backdrop, title-behind, object, text 층으로 나뉩니다. 제목을 고치려면 fonts 폴더의 TTF와 Pretendard를 먼저 설치하세요.
+SVG에서는 제목 위에 떨어지는 그림자가 빠집니다. 그림자까지 필요하면 PNG를 쓰거나 전체 ZIP의 form-studio.html에서 제목을 바꿔 저장하세요.
