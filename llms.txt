@@ -1,0 +1,10 @@
+# 인토레스트 | IntoRest 디자이너용 키트
+
+> 한글 3D 포스터·유튜브 썸네일·카드뉴스 표지 30종. Korean poster, thumbnail and carousel templates. 10 themes, 30 layouts, editable SVG, PNG and motion assets. PNG · SVG. MIT.
+
+- [Overview and requirements](https://raw.githubusercontent.com/bakjonghyo52/intorest-design-kit/main/README.md)
+- [Download](https://github.com/bakjonghyo52/intorest-design-kit/releases/download/v3.0.0/IntoRest-Mood-Kits.zip)
+- [Interactive example](https://intorest.tech/design-kit.html)
+- [Font family](https://github.com/bakjonghyo52/intorest-font)
+- [Companion resource](https://github.com/bakjonghyo52/intorest-skill)
+- [License](https://raw.githubusercontent.com/bakjonghyo52/intorest-design-kit/main/LICENSE)

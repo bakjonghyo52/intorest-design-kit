@@ -1,5 +1,15 @@
-# 인토레스트 디자이너용 키트
-기본체와 바른체의 다섯 굵기에 어울리는 그림과 글자 모션을 한 묶음씩 골라 쓰세요.
+# 인토레스트 (IntoRest) 디자이너용 키트 · 한글 3D 포스터·유튜브 썸네일·카드뉴스 표지 30종
+
+Korean poster, thumbnail and carousel templates. 10 themes, 30 layouts, editable SVG, PNG and motion assets. PNG · SVG · [MIT](LICENSE)
+
+**어떤 파일을 받나요?** 인쇄용 A3 포스터, 1280×720 썸네일, 1080×1350 카드뉴스 표지 중 하나를 골라 10가지 무드로 만들 수 있습니다. 각 무드에는 2D 일러스트 SVG 6개도 들어 있습니다.
+
+- **바로 편집** — 아래 전체 ZIP을 풀고 `form-studio.html`을 여세요. 예를 들어 ‘여름 세일’은 불꽃(k600) 무드에서 썸네일을 선택하고 제목을 두 줄로 바꿉니다.
+- **Figma 작업** — v3.0.0 전체 ZIP의 `moods/k600/form/thumb.svg`를 가져옵니다. 제목을 편집할 때는 해당 TTF를 설치하세요. 저장소의 WebP는 미리보기이며 GitHub의 기본 소스 ZIP과 릴리스 파일의 구성이 다릅니다.
+- **조판 학습** — `design-guide.html`은 7가지 배치의 제목·본문·여백을 보여 줍니다. 3D 편집기가 필요한 경우 WebGL2 지원을 확인하세요. 지원하지 않는 환경에서는 완성 PNG와 SVG를 사용할 수 있습니다.
+
+[웹폰트 · npm](https://www.npmjs.com/package/intorest-font) · [설치용 서체](https://github.com/bakjonghyo52/intorest-font/releases/latest) · [디자인 키트](https://github.com/bakjonghyo52/intorest-design-kit) · [AI 스킬](https://github.com/bakjonghyo52/intorest-skill)
+
 [전체 ZIP 받기](https://github.com/bakjonghyo52/intorest-design-kit/releases/download/v3.0.0/IntoRest-Mood-Kits.zip) · [디자인 가이드](https://intorest.tech/design-kit.html#design-kit) · [인토레스트 폰트](https://github.com/bakjonghyo52/intorest-font)
 ![3D 포스터, 썸네일, 카드뉴스 시안](preview.jpg)
 
@@ -16,7 +26,7 @@
 
 시안의 행사 이름, 날짜, 장소는 예시입니다. 실제 내용으로 바꿔 쓰세요.
 
-**폼 스튜디오**: 전체 ZIP을 풀고 form-studio.html을 여세요. 제목, 작은 글자, 색, 그림의 크기와 각도를 바꿔 PNG, SVG, 영상으로 저장합니다. 인터넷 연결 없이 WebGL2를 지원하는 최신 브라우저에서 작동합니다.
+전체 ZIP을 풀고 **폼 스튜디오**(`form-studio.html`)를 여세요. 제목, 작은 글자, 색, 그림의 크기와 각도를 바꿔 PNG, SVG, 영상으로 저장합니다. 인터넷 연결 없이 WebGL2를 지원하는 최신 브라우저에서 작동합니다.
 
 웹에는 [form.js](form.js) 하나만 연결하면 됩니다. 외부 라이브러리가 필요 없습니다.
 
